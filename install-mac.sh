@@ -3,7 +3,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/alltoolsmax/MaxDesk/main/install-mac.sh | bash
 set -e
 if [ "$(uname -m)" = "arm64" ]; then F=MaxDesk-macOS-AppleSilicon.dmg; else F=MaxDesk-macOS-Intel.dmg; fi
-URL="https://github.com/alltoolsmax/MaxDesk/releases/download/nightly/$F"
+URL="https://raw.githubusercontent.com/alltoolsmax/MaxDesk/main/mac/$F"
 T="$(mktemp -d)"; trap 'hdiutil detach -quiet "$T/mnt" 2>/dev/null; rm -rf "$T"' EXIT
 echo "Đang tải $F ..."
 curl -fL --progress-bar -o "$T/MaxDesk.dmg" "$URL"

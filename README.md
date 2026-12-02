@@ -8,8 +8,8 @@ Phần mềm điều khiển máy tính từ xa (Windows ⇄ macOS). Dựa trên
 |---|---|
 | Windows 10/11 64-bit | [MaxDesk-Windows-x64.exe](https://github.com/alltoolsmax/MaxDesk/releases/download/nightly/MaxDesk-Windows-x64.exe) |
 | Windows ARM64 | [MaxDesk-Windows-ARM64.exe](https://github.com/alltoolsmax/MaxDesk/releases/download/nightly/MaxDesk-Windows-ARM64.exe) |
-| macOS chip Apple M | [MaxDesk-macOS-AppleSilicon.dmg](https://github.com/alltoolsmax/MaxDesk/releases/download/nightly/MaxDesk-macOS-AppleSilicon.dmg) |
-| macOS Intel | [MaxDesk-macOS-Intel.dmg](https://github.com/alltoolsmax/MaxDesk/releases/download/nightly/MaxDesk-macOS-Intel.dmg) |
+| macOS chip Apple M | [MaxDesk-macOS-AppleSilicon.dmg](https://raw.githubusercontent.com/alltoolsmax/MaxDesk/main/mac/MaxDesk-macOS-AppleSilicon.dmg) |
+| macOS Intel | [MaxDesk-macOS-Intel.dmg](https://raw.githubusercontent.com/alltoolsmax/MaxDesk/main/mac/MaxDesk-macOS-Intel.dmg) |
 
 ## macOS: mở lần đầu
 
