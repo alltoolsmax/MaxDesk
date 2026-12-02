@@ -11,6 +11,8 @@ Phần mềm điều khiển máy tính từ xa (Windows ⇄ macOS). Dựa trên
 | macOS chip Apple M | [MaxDesk-macOS-AppleSilicon.dmg](https://raw.githubusercontent.com/alltoolsmax/MaxDesk/main/mac/MaxDesk-macOS-AppleSilicon.dmg) |
 | macOS Intel | [MaxDesk-macOS-Intel.dmg](https://raw.githubusercontent.com/alltoolsmax/MaxDesk/main/mac/MaxDesk-macOS-Intel.dmg) |
 
+Tải gọn trong 1 file zip: **Windows** [MaxDesk-Windows.zip](https://raw.githubusercontent.com/alltoolsmax/MaxDesk/main/downloads/MaxDesk-Windows.zip) (x64 + ARM64) · **macOS** [MaxDesk-Mac.zip](https://raw.githubusercontent.com/alltoolsmax/MaxDesk/main/downloads/MaxDesk-Mac.zip) (chip M + Intel + hướng dẫn mở lần đầu)
+
 ## macOS: mở lần đầu
 
 MaxDesk chưa được Apple ký xác nhận nên lần mở đầu macOS sẽ chặn ("không thể mở", "Apple không thể kiểm tra", "bị hỏng"). Cách cài nhanh nhất: mở **Terminal**, dán dòng sau rồi Enter (tự tải đúng bản chip M hoặc Intel, cài vào Applications và mở):
