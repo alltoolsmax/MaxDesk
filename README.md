@@ -1,3 +1,27 @@
+# MaxDesk – Mr. Huỳnh
+
+Phần mềm điều khiển máy tính từ xa (Windows ⇄ macOS), dựa trên [RustDesk](https://github.com/rustdesk/rustdesk), giấy phép AGPL-3.0.
+Mã nguồn trong kho này là mã nguồn của bản phát hành (chỉ để trống địa chỉ máy chủ quản trị, điền lúc build).
+
+## Tải về
+
+| Hệ điều hành | Link tải |
+|---|---|
+| Windows (x64) | [MaxDesk-Windows-x64.exe](https://github.com/alltoolsmax/MaxDesk/releases/download/nightly/MaxDesk-Windows-x64.exe) |
+| Windows (ARM64) | [MaxDesk-Windows-ARM64.exe](https://github.com/alltoolsmax/MaxDesk/releases/download/nightly/MaxDesk-Windows-ARM64.exe) |
+| macOS (chip M) | [MaxDesk-macOS-AppleSilicon.dmg](https://github.com/alltoolsmax/MaxDesk/releases/download/nightly/MaxDesk-macOS-AppleSilicon.dmg) |
+| macOS (Intel) | [MaxDesk-macOS-Intel.dmg](https://github.com/alltoolsmax/MaxDesk/releases/download/nightly/MaxDesk-macOS-Intel.dmg) |
+
+Tất cả bản build: [Release `nightly`](https://github.com/alltoolsmax/MaxDesk/releases/tag/nightly)
+
+## Cập nhật tự động
+
+- Thông tin bản mới nhất (phiên bản, link, SHA-256, dung lượng cho từng nền tảng): [https://github.com/alltoolsmax/MaxDesk/releases/download/nightly/latest.json](https://github.com/alltoolsmax/MaxDesk/releases/download/nightly/latest.json)
+- Khóa trong file: `win-x64`, `win-arm64`, `mac-arm64`, `mac-x64`. Máy chủ quản trị trả đúng mục này cho app qua `GET /v1/app/version`; app tự tải, kiểm tra SHA-256 rồi cài.
+- File `latest.json` và các link tải ở trên được tạo lại tự động sau mỗi lần chạy **Flutter Nightly Build**.
+
+---
+
 <p align="center">
   <img src="res/logo-header.svg" alt="RustDesk - Your remote desktop"><br>
   <a href="#raw-steps-to-build">Build</a> •

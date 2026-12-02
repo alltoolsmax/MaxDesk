@@ -1365,7 +1365,7 @@ jobs:
       - build-for-macOS
       - build-for-windows-flutter
     runs-on: ubuntu-latest
-    if: ${{ inputs.upload-artifact }}
+    if: ${{ inputs.upload-artifact && github.repository == 'rustdesk/rustdesk' }}
     steps:
       - name: Download artifacts
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -1444,6 +1444,48 @@ jobs:
           prerelease: true
           tag_name: ${{ env.TAG_NAME }}
           files: rustdesk-${{ env.VERSION }}-unsigned.tar.gz
+
+  maxdesk-release:
+    needs:
+      - build-for-macOS
+      - build-for-windows-flutter
+    runs-on: ubuntu-latest
+    if: ${{ inputs.upload-artifact && github.repository != 'rustdesk/rustdesk' }}
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Stable download names and latest.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          R="${{ github.repository }}"
+          T="${{ env.TAG_NAME }}"
+          V="${{ env.VERSION }}"
+          BASE="https://github.com/$R/releases/download/$T"
+          mkdir out && cd out
+          gh release download "$T" -R "$R" -p "rustdesk-$V-*.exe" -p "rustdesk-$V-*.dmg"
+          NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo "{" > latest.json
+          first=1
+          for map in "win-x64:rustdesk-$V-x86_64.exe:MaxDesk-Windows-x64.exe" \
+                     "win-arm64:rustdesk-$V-aarch64.exe:MaxDesk-Windows-ARM64.exe" \
+                     "mac-arm64:rustdesk-$V-aarch64.dmg:MaxDesk-macOS-AppleSilicon.dmg" \
+                     "mac-x64:rustdesk-$V-x86_64.dmg:MaxDesk-macOS-Intel.dmg"; do
+            IFS=: read -r key src dst <<< "$map"
+            [ -f "$src" ] || { echo "missing $src"; exit 1; }
+            cp "$src" "$dst"
+            sha="$(sha256sum "$src" | cut -d' ' -f1)"
+            size="$(stat -c %s "$src")"
+            [ $first = 1 ] || echo "," >> latest.json
+            first=0
+            printf '  "%s": {"version": "%s", "url": "%s/%s", "sha256": "%s", "size": %s, "notes": "", "mandatory": false, "released_at": "%s"}' \
+              "$key" "$V" "$BASE" "$src" "$sha" "$size" "$NOW" >> latest.json
+          done
+          printf '\n}\n' >> latest.json
+          cat latest.json
+          gh release upload "$T" -R "$R" --clobber latest.json MaxDesk-*.exe MaxDesk-*.dmg
 
   build-rustdesk-android:
     if: false
